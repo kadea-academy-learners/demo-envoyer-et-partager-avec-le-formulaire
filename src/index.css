@@ -1,0 +1,110 @@
+:root {
+  --marque: #e85d04;
+  --marque-fonce: #9d3c02;
+  --fond: #fffaf5;
+  --carte: #ffffff;
+  --texte: #2b2118;
+  --doux: #6b5e52;
+  --bord: #eadfd4;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--texte);
+  background: var(--fond);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--marque-fonce); }
+
+.page { min-height: 100vh; display: flex; flex-direction: column; }
+.contenu { flex: 1; width: 100%; max-width: 1000px; margin: 0 auto; padding: 1.5rem 1rem; }
+
+/* En-tête et navigation */
+.entete { background: var(--texte); color: #fff; }
+.entete-interieur {
+  max-width: 1000px; margin: 0 auto; padding: 1rem;
+  display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; justify-content: space-between;
+}
+.logo { color: #fff; font-weight: 800; font-size: 1.25rem; text-decoration: none; }
+.logo span { color: var(--marque); }
+.nav { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.nav a {
+  color: #f3e9df; text-decoration: none; padding: 0.4rem 0.8rem; border-radius: 999px;
+}
+.nav a:hover { background: rgba(255, 255, 255, 0.12); }
+/* NavLink ajoute automatiquement la classe "active" au lien de la page affichée. */
+.nav a.active { background: var(--marque); color: #fff; font-weight: 600; }
+
+/* Filtres et recherche */
+.barre-outils { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.25rem; }
+.filtres { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.filtre {
+  border: 1px solid var(--bord); background: var(--carte); color: var(--texte);
+  padding: 0.4rem 0.9rem; border-radius: 999px; cursor: pointer; font: inherit;
+}
+.filtre[aria-pressed="true"] { background: var(--marque); border-color: var(--marque); color: #fff; }
+.champ, .formulaire input, .formulaire select, .formulaire textarea {
+  width: 100%; padding: 0.6rem 0.8rem; border: 1px solid var(--bord); border-radius: 8px; font: inherit;
+}
+
+/* Cartes */
+.grille { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .grille { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .grille { grid-template-columns: repeat(3, 1fr); } }
+.carte {
+  background: var(--carte); border: 1px solid var(--bord); border-radius: 12px; padding: 1rem;
+  display: flex; flex-direction: column; gap: 0.4rem; height: 100%;
+}
+.carte h3 { margin: 0; font-size: 1.1rem; }
+.categorie { color: var(--marque-fonce); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.infos { color: var(--doux); margin: 0; }
+.prix { font-weight: 700; margin: 0; }
+.tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.tag { background: #fbe9dc; color: var(--marque-fonce); font-size: 0.8rem; padding: 0.15rem 0.5rem; border-radius: 6px; }
+.lien-detail { margin-top: auto; font-weight: 600; }
+
+/* Détail */
+.detail { background: var(--carte); border: 1px solid var(--bord); border-radius: 12px; padding: 1.5rem; }
+.detail h1 { margin: 0.25rem 0 0.75rem; }
+.bouton {
+  display: inline-block; border: none; background: var(--marque); color: #fff; padding: 0.6rem 1.1rem;
+  border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none;
+}
+.bouton:disabled { opacity: 0.5; cursor: not-allowed; }
+.bouton-secondaire { background: transparent; color: var(--marque-fonce); border: 1px solid var(--bord); }
+
+/* Formulaire */
+.formulaire { display: grid; gap: 1rem; max-width: 520px; }
+.formulaire label { display: grid; gap: 0.3rem; font-weight: 600; }
+
+.vide { color: var(--doux); font-style: italic; }
+.pied { text-align: center; color: var(--doux); padding: 1.5rem 1rem; border-top: 1px solid var(--bord); }
+
+.visuellement-cache {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Ajouts J3 : chargement et erreurs */
+.chargement { display: flex; align-items: center; gap: 0.6rem; color: var(--doux); }
+.rond {
+  width: 1rem; height: 1rem; border-radius: 50%;
+  border: 3px solid var(--bord); border-top-color: var(--marque);
+  animation: tourne 0.8s linear infinite;
+}
+@keyframes tourne { to { transform: rotate(360deg); } }
+.erreur {
+  background: #fdecea; border: 1px solid #f5c2bd; color: #8a1c12;
+  padding: 1rem; border-radius: 10px; display: grid; gap: 0.75rem; justify-items: start;
+}
+.erreur p { margin: 0; }
+
+/* Ajouts J4 : formulaire, compteur, favoris */
+.erreur-champ { color: #b3261e; margin: 0; font-size: 0.9rem; }
+.champ-groupe { display: grid; gap: 0.3rem; }
+.champ-groupe label { font-weight: 600; }
+.compteur {
+  display: inline-block; min-width: 1.4rem; padding: 0 0.35rem; margin-left: 0.25rem;
+  border-radius: 999px; background: #fff; color: var(--texte); font-size: 0.8rem; text-align: center;
+}
+.actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; }
+.actions .lien-detail { margin-top: 0; }
+.detail .bouton + .categorie { margin-top: 1rem; }
